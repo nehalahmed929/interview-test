@@ -4,7 +4,6 @@
   gap: 7px;
 }
 
-/* ── Label ── */
 .label {
   font-size: 0.8rem;
   font-weight: 500;
@@ -13,7 +12,6 @@
   text-transform: uppercase;
 }
 
-/* ── Input ── */
 .input {
   width: 100%;
   padding: 13px 16px;
@@ -43,7 +41,6 @@
   box-shadow: 0 0 0 3px var(--accent-dim), 0 1px 4px rgba(0,0,0,0.3);
 }
 
-/* Fix Chrome autofill background */
 .input:-webkit-autofill,
 .input:-webkit-autofill:hover,
 .input:-webkit-autofill:focus {
@@ -51,7 +48,6 @@
   -webkit-text-fill-color: var(--text-primary);
 }
 
-/* ── Error state ── */
 .hasError .input {
   border-color: var(--error);
 }
@@ -68,7 +64,6 @@
   margin-top: 1px;
 }
 
-/* Tiny dot prefix on errors */
 .errorMsg::before {
   content: '●';
   font-size: 0.45rem;

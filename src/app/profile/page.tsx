@@ -1,14 +1,14 @@
 'use client';
 
 import AuthCard from '../components/layout/AuthCard';
-import Button    from '../components/ui/Button';
+import Button from '../components/ui/Button';
 import { useAuth } from '../hooks/useAuth';
 import styles from './page.module.css';
+import { formatDate } from '../utils/commonUtils';
 
 export default function ProfilePage() {
   const { user, loading, error, logout } = useAuth();
 
-  /* Loading skeleton */
   if (loading) {
     return (
       <AuthCard>
@@ -39,15 +39,11 @@ export default function ProfilePage() {
   /* user is null while redirect fires — render nothing */
   if (!user) return null;
 
-  /* Format join date */
-  const joined = new Date(user.joinedAt).toLocaleDateString('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
+  const joined = formatDate(user.joinedAt);
 
   return (
     <AuthCard>
       <div className={styles.profile}>
-        {/* Avatar */}
         <div className={styles.avatar} aria-hidden="true">
           {user.name.charAt(0).toUpperCase()}
         </div>
@@ -55,7 +51,6 @@ export default function ProfilePage() {
         <h1 className={styles.name}>{user.name}</h1>
         <span className={styles.role}>{user.role}</span>
 
-        {/* Info grid */}
         <dl className={styles.infoGrid}>
           <div className={styles.infoRow}>
             <dt>Email</dt>

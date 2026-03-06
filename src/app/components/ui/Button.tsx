@@ -1,13 +1,7 @@
 'use client';
 
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { ButtonProps } from './types';
 import styles from './Button.module.css';
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  loading?: boolean;
-  variant?: 'primary' | 'ghost';
-  children: ReactNode;
-}
 
 export default function Button({
   loading = false,

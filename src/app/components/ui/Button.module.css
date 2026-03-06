@@ -22,7 +22,6 @@
   overflow: hidden;
 }
 
-/* Subtle shine overlay on hover */
 .btn::after {
   content: '';
   position: absolute;
@@ -38,12 +37,10 @@
 .btn:active:not(:disabled) { transform: scale(0.975); }
 .btn:disabled              { opacity: 0.45; cursor: not-allowed; }
 
-/* Focus ring */
 .btn:focus-visible {
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-/* ── Primary ── */
 .primary {
   background: linear-gradient(160deg, var(--accent-light) 0%, var(--accent) 100%);
   color: #fff;
@@ -54,7 +51,6 @@
   background: linear-gradient(160deg, #6ea8ff 0%, var(--accent-light) 100%);
 }
 
-/* ── Ghost ── */
 .ghost {
   background: var(--bg-elevated);
   color: var(--text-secondary);
@@ -67,7 +63,6 @@
   background: #1c2332;
 }
 
-/* ── Spinner ── */
 .spinner {
   display: block;
   width: 18px;

@@ -1,12 +1,8 @@
 'use client';
 
-import { InputHTMLAttributes, forwardRef } from 'react';
+import { forwardRef } from 'react';
+import { InputFieldProps } from './types';
 import styles from './InputField.module.css';
-
-interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
-  label: string;
-  error?: string;
-}
 
 /* forwardRef so a parent form can focus programmatically */
 const InputField = forwardRef<HTMLInputElement, InputFieldProps>(

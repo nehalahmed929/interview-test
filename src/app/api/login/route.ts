@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 // Hardcoded credentials as per the test spec
-const VALID_USERNAME = 'admin';
-const VALID_PASSWORD = 'password';
-const AUTH_TOKEN     = '123';
+const VALID_USERNAME = process.env.VALID_USERNAME;
+const VALID_PASSWORD = process.env.VALID_PASSWORD;
+const AUTH_TOKEN     = process.env.AUTH_TOKEN;
 
 export async function POST(req: NextRequest) {
   try {

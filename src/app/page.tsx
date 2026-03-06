@@ -17,12 +17,10 @@ export default function LoginPage() {
   const [apiError, setApiError] = useState('');
   const [loading,  setLoading]  = useState(false);
 
-  /* Redirect away if already authenticated */
   useEffect(() => {
     if (tokenStorage.get()) router.replace('/profile');
   }, [router]);
 
-  /* Client-side field validation */
   const validate = (): boolean => {
     const next: typeof errors = {};
     if (!username.trim()) next.username = 'Username is required.';
@@ -48,13 +46,15 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
+        tokenStorage.remove();
         setApiError(data.message ?? 'Login failed. Please try again.');
         return;
       }
 
       tokenStorage.set(data.token);
       router.push('/profile');
-    } catch {
+    } catch (error) {
+      tokenStorage.remove();
       setApiError('Network error. Please check your connection.');
     } finally {
       setLoading(false);
@@ -91,7 +91,6 @@ export default function LoginPage() {
           error={errors.password}
         />
 
-        {/* API-level error banner */}
         {apiError && (
           <div className={styles.apiError} role="alert">
             <span className={styles.errorIcon} aria-hidden="true">!</span>
@@ -103,10 +102,6 @@ export default function LoginPage() {
           Sign in
         </Button>
       </form>
-
-      <p className={styles.hint}>
-        Use <code>admin</code> / <code>password</code> to log in.
-      </p>
     </AuthCard>
   );
 }

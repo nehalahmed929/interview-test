@@ -10,8 +10,8 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Auth Demo',
-  description: 'Next.js authentication demo',
+  title: 'Login App',
+  description: 'Complete token based authentication flow with Next.js',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
