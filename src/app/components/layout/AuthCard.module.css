@@ -1,0 +1,78 @@
+/* ── Page shell: full-screen centred flex ── */
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ── Decorative ambient blobs ── */
+.blobA,
+.blobB {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.14;
+  animation: drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.blobA {
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle at center, #3b7ef8 0%, transparent 68%);
+  top: -180px;
+  left: -160px;
+}
+
+.blobB {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at center, #7c4dff 0%, transparent 68%);
+  bottom: -120px;
+  right: -100px;
+  animation-delay: -7s;
+  animation-duration: 18s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(28px, 18px) scale(1.06); }
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 44px 40px;
+
+  /* Layered shadows for depth */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 32px 80px rgba(0, 0, 0, 0.35);
+
+  /* Entrance animation */
+  animation: slideUp 0.45s var(--ease) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Responsive: slightly tighter padding on small screens */
+@media (max-width: 480px) {
+  .card { padding: 36px 24px; }
+}

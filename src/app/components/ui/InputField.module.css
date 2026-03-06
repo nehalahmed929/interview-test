@@ -1,0 +1,77 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ── Label ── */
+.label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Input ── */
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  /* Prevent browser autofill from restyling */
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+.input::placeholder { color: var(--text-muted); }
+
+.input:hover:not(:focus) {
+  border-color: #28334a;
+  background: #0d1119;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  background: var(--bg-input);
+  box-shadow: 0 0 0 3px var(--accent-dim), 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Fix Chrome autofill background */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px var(--bg-input) inset;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+/* ── Error state ── */
+.hasError .input {
+  border-color: var(--error);
+}
+.hasError .input:focus {
+  box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8125rem;
+  color: var(--error);
+  margin-top: 1px;
+}
+
+/* Tiny dot prefix on errors */
+.errorMsg::before {
+  content: '●';
+  font-size: 0.45rem;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
