@@ -1,11 +1,34 @@
-export async function POST(request: Request) {
-  return request
-    .json()
-    .then((body) => {
-      if (body.username === "admin" && body.password === "admin") {
-        return new Response(JSON.stringify({ token: "123" }), { status: 200 });
-      }
-      return new Response("Unauthorized", { status: 401 });
-    })
-    .catch(() => new Response("Bad Request", { status: 400 }));
+import { NextRequest, NextResponse } from 'next/server';
+
+// Hardcoded credentials as per the test spec
+const VALID_USERNAME = 'admin';
+const VALID_PASSWORD = 'password';
+const AUTH_TOKEN     = '123';
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const { username, password } = body ?? {};
+
+    if (!username || !password) {
+      return NextResponse.json(
+        { message: 'Username and password are required.' },
+        { status: 400 }
+      );
+    }
+
+    if (username !== VALID_USERNAME || password !== VALID_PASSWORD) {
+      return NextResponse.json(
+        { message: 'Invalid username or password.' },
+        { status: 401 }
+      );
+    }
+
+    return NextResponse.json({ token: AUTH_TOKEN }, { status: 200 });
+  } catch {
+    return NextResponse.json(
+      { message: 'Malformed request body.' },
+      { status: 400 }
+    );
+  }
 }
