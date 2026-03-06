@@ -2,14 +2,13 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { useAuth } from '@/app/hooks/useAuth';
 import { tokenStorage } from '@/app/lib/token';
 
-// Mock next/navigation so the hook doesn't blow up outside Next.js
 const mockReplace = jest.fn();
+
 jest.mock('next/navigation', () => ({
   useRouter: () => ({ replace: mockReplace }),
 }));
 
-// We control tokenStorage so tests don't touch real localStorage
-jest.mock('@/app/_lib/token', () => ({
+jest.mock('@/app/lib/token', () => ({
   tokenStorage: {
     get:    jest.fn(),
     set:    jest.fn(),
@@ -21,7 +20,6 @@ const mockedToken = tokenStorage.get as jest.Mock;
 
 beforeEach(() => {
   jest.clearAllMocks();
-  // Reset fetch mock between tests
   global.fetch = jest.fn();
 });
 
@@ -54,7 +52,7 @@ describe('useAuth', () => {
       });
     });
 
-    it('fetches the profile and returns the user', async () => {
+    it('fetches the profile and exposes the user', async () => {
       const { result } = renderHook(() => useAuth());
 
       await waitFor(() => expect(result.current.loading).toBe(false));
@@ -63,7 +61,7 @@ describe('useAuth', () => {
       expect(result.current.error).toBeNull();
     });
 
-    it('calls /api/profile with the Bearer token', async () => {
+    it('calls /api/profile with the correct Bearer token', async () => {
       renderHook(() => useAuth());
 
       await waitFor(() => {

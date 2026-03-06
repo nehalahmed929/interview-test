@@ -1,9 +1,7 @@
 import type { Config } from 'jest';
 import nextJest from 'next/jest.js';
 
-const createJestConfig = nextJest({
-  dir: './',
-});
+const createJestConfig = nextJest({ dir: './' });
 
 const config: Config = {
   testEnvironment: 'jest-environment-jsdom',
@@ -14,6 +12,14 @@ const config: Config = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 
+  // Tell ts-jest to use the test-specific tsconfig, which includes
+  // jest-dom types — this silences the toBeInTheDocument TS error
+  globals: {
+    'ts-jest': {
+      tsconfig: '<rootDir>/tsconfig.test.json',
+    },
+  },
+
   collectCoverageFrom: [
     'src/app/**/*.{ts,tsx}',
     '!src/app/**/*.module.css',
@@ -21,8 +27,11 @@ const config: Config = {
     '!src/app/globals.css',
   ],
 
+  testEnvironmentOptions: {
+    customExportConditions: [''],
+  },
+
   testMatch: [
-    '**/__tests__/**/*.[jt]s?(x)',
     '**/?(*.)+(spec|test).[jt]s?(x)',
   ],
 };

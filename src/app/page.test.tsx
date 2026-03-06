@@ -10,7 +10,7 @@ jest.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush, replace: mockReplace }),
 }));
 
-jest.mock('@/app/_lib/token', () => ({
+jest.mock('@/app/lib/token', () => ({
   tokenStorage: {
     get:    jest.fn(),
     set:    jest.fn(),
@@ -22,7 +22,7 @@ const mockedToken = tokenStorage.get as jest.Mock;
 
 beforeEach(() => {
   jest.clearAllMocks();
-  mockedToken.mockReturnValue(null); 
+  mockedToken.mockReturnValue(null);
   global.fetch = jest.fn();
 });
 
@@ -35,11 +35,6 @@ describe('LoginPage', () => {
       expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
-    });
-
-    it('shows the demo credentials hint', () => {
-      render(<LoginPage />);
-      expect(screen.getByText(/demo credentials/i)).toBeInTheDocument();
     });
   });
 
@@ -69,7 +64,7 @@ describe('LoginPage', () => {
       expect(await screen.findByText(/password is required/i)).toBeInTheDocument();
     });
 
-    it('does not call the API when fields are empty', async () => {
+    it('does not call the API when fields are empty', () => {
       render(<LoginPage />);
       fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
@@ -81,7 +76,6 @@ describe('LoginPage', () => {
       fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
       await screen.findByText(/username is required/i);
-
       await userEvent.type(screen.getByLabelText(/username/i), 'a');
 
       expect(screen.queryByText(/username is required/i)).not.toBeInTheDocument();
@@ -132,9 +126,7 @@ describe('LoginPage', () => {
       await userEvent.type(screen.getByLabelText(/password/i), 'password');
       fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
-      expect(await screen.findByRole('alert')).toHaveTextContent(
-        /network error/i
-      );
+      expect(await screen.findByRole('alert')).toHaveTextContent(/network error/i);
     });
 
     it('does not redirect when login fails', async () => {

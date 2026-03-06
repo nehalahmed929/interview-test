@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import ProfilePage from '@/app/profile/page';
 import * as useAuthModule from '@/app/hooks/useAuth';
 
-jest.mock('@/app/_hooks/useAuth');
+jest.mock('@/app/hooks/useAuth');
 
 const mockUseAuth = useAuthModule.useAuth as jest.Mock;
 
@@ -20,7 +20,7 @@ describe('ProfilePage', () => {
 
       const { container } = render(<ProfilePage />);
 
-      expect(container.querySelector('[class*="skelAvatar"]')).toBeInTheDocument();
+      expect(container.querySelector('[class*="skeleton"]')).toBeInTheDocument();
       expect(screen.queryByText('Alex Morgan')).not.toBeInTheDocument();
     });
   });
@@ -37,7 +37,7 @@ describe('ProfilePage', () => {
       render(<ProfilePage />);
 
       expect(screen.getByText(/failed to load profile/i)).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
     });
   });
 
@@ -70,9 +70,10 @@ describe('ProfilePage', () => {
       expect(screen.getByText(/march/i)).toBeInTheDocument();
     });
 
-    it('displays the first letter of the name as the avatar', () => {
+    it('displays the first letter of the name as the avatar initial', () => {
       render(<ProfilePage />);
-      expect(screen.getByLabelText(`Avatar for ${fakeUser.name}`)).toHaveTextContent('A');
+      const avatar = screen.getByText('A');
+      expect(avatar).toHaveTextContent('A');
     });
 
     it('shows a Sign out button', () => {

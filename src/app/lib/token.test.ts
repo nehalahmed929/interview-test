@@ -37,7 +37,7 @@ describe('tokenStorage', () => {
   });
 
   describe('localStorage key isolation', () => {
-    it('uses the key "auth_token" and does not bleed into other keys', () => {
+    it('does not overwrite unrelated localStorage keys', () => {
       localStorage.setItem('some_other_key', 'unrelated');
       tokenStorage.set('my-token');
 
